@@ -103,6 +103,134 @@
       "expected_sales_tax_rate": 0.0,
       "sro_citation": "Sales Tax Act, 1990, s. 13 and Sixth Schedule, Table 1, serial 19 (wheat flour exemption) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=154",
       "keywords": ["wheat flour", "atta", "maida", "chakki atta", "whole wheat flour"]
+    },
+    {
+      "hs_code": "5205.1200",
+      "description": "Single uncombed cotton yarn containing at least 85% cotton by weight, from 232.56 to under 714.29 decitex, not put up for retail sale",
+      "standard_uom": "KG",
+      "expected_sales_tax_rate": 18.0,
+      "sro_citation": "Sales Tax Act, 1990, s. 3(1) (standard taxable supply) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=28 | Pakistan Customs Tariff FY 2026-27 https://download1.fbr.gov.pk/Docs/20268251181330180Tariff-2026-27.pdf#page=133",
+      "keywords": ["cotton yarn", "carded cotton yarn", "ring-spun yarn", "cotton yarn cones", "weaving yarn"]
+    },
+    {
+      "hs_code": "6109.1000",
+      "description": "Knitted or crocheted cotton T-shirts, singlets and other vests in ordinary taxable wholesale supplies",
+      "standard_uom": "Numbers, pieces, units",
+      "expected_sales_tax_rate": 18.0,
+      "sro_citation": "Sales Tax Act, 1990, s. 3(1) (standard taxable supply) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=28 | Pakistan Customs Tariff FY 2026-27 https://download1.fbr.gov.pk/Docs/20268251181330180Tariff-2026-27.pdf#page=156",
+      "keywords": ["cotton t-shirt", "blank t-shirts", "knitted cotton vest", "cotton singlet", "wholesale garments"]
+    },
+    {
+      "hs_code": "5904.9000",
+      "description": "Floor coverings made by applying a coating or covering to a textile backing, excluding linoleum",
+      "standard_uom": "Square Meter",
+      "expected_sales_tax_rate": 18.0,
+      "sro_citation": "Sales Tax Act, 1990, s. 3(1) (standard taxable supply) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=28 | FBR/PRAL DI API v1.12, §5.9 (HS/UOM example) https://download1.fbr.gov.pk/Docs/20257301172130815TechnicalDocumentationforDIAPIV1.12.pdf#page=31 | Pakistan Customs Tariff FY 2026-27 https://download1.fbr.gov.pk/Docs/20268251181330180Tariff-2026-27.pdf#page=151",
+      "keywords": ["textile backed flooring", "coated flooring", "floor covering roll", "floor covering square meter", "industrial flooring"]
+    },
+    {
+      "hs_code": "3004.9050",
+      "description": "Eye drops registered as drugs. The 1% rate applies at the manufacturer or importer stage and is final in the supply chain, with no input tax adjustment.",
+      "standard_uom": "KG",
+      "expected_sales_tax_rate": 1.0,
+      "sro_citation": "Sales Tax Act, 1990, Eighth Schedule, Table 1, serial 81 (registered drugs) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=210 | Pakistan Customs Tariff FY 2026-27 https://download1.fbr.gov.pk/Docs/20268251181330180Tariff-2026-27.pdf#page=80",
+      "keywords": ["eye drops", "ophthalmic drops", "sterile eye drops", "registered ophthalmic medicine", "ophthalmic solution"]
+    },
+    {
+      "hs_code": "8541.4300",
+      "description": "Photovoltaic cells assembled in modules or made up into panels",
+      "standard_uom": "Numbers, pieces, units",
+      "expected_sales_tax_rate": 10.0,
+      "sro_citation": "Sales Tax Act, 1990, Eighth Schedule, Table 1, serial 90 (photovoltaic cells and modules) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=212 | Pakistan Customs Tariff FY 2026-27 https://download1.fbr.gov.pk/Docs/20268251181330180Tariff-2026-27.pdf#page=259",
+      "keywords": ["solar panel", "PV module", "photovoltaic module", "solar PV panel", "photovoltaic panel"]
+    },
+    {
+      "hs_code": "7214.2090",
+      "description": "Deformed iron or non-alloy steel reinforcing bars and rods, excluding secondary-quality goods, for ordinary taxable sales",
+      "standard_uom": "KG",
+      "expected_sales_tax_rate": 18.0,
+      "sro_citation": "Sales Tax Act, 1990, s. 3(1) (standard taxable supply) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=28 | Pakistan Customs Tariff FY 2026-27 https://download1.fbr.gov.pk/Docs/20268251181330180Tariff-2026-27.pdf#page=184",
+      "keywords": ["rebar", "deformed steel bar", "steel reinforcement", "TMT bar", "steel saria", "ribbed bar"]
+    },
+    {
+      "hs_code": "7208.3890",
+      "description": "Uncoated, unclad and unplated iron or non-alloy steel hot-rolled coils at least 600 mm wide and 3 mm to under 4.75 mm thick, without raised patterns or pickling, excluding secondary-quality goods",
+      "standard_uom": "KG",
+      "expected_sales_tax_rate": 18.0,
+      "sro_citation": "Sales Tax Act, 1990, s. 3(1) (standard taxable supply) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=28 | Pakistan Customs Tariff FY 2026-27 https://download1.fbr.gov.pk/Docs/20268251181330180Tariff-2026-27.pdf#page=180",
+      "keywords": ["hot rolled coil", "HRC", "mild steel coil", "hot rolled steel strip", "3 mm steel coil", "4 mm steel coil"]
+    },
+    {
+      "hs_code": "2523.1000",
+      "description": "Cement clinker in ordinary taxable bulk supplies to cement manufacturers",
+      "standard_uom": "KG",
+      "expected_sales_tax_rate": 18.0,
+      "sro_citation": "Sales Tax Act, 1990, s. 3(1) (standard taxable supply) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=28 | Pakistan Customs Tariff FY 2026-27 https://download1.fbr.gov.pk/Docs/20268251181330180Tariff-2026-27.pdf#page=44",
+      "keywords": ["cement clinker", "Portland cement clinker", "bulk clinker", "kiln clinker", "clinker feedstock"]
+    },
+    {
+      "hs_code": "2523.2900",
+      "description": "Grey or other non-white Portland cement. The 18% rate applies to ordinary taxable bulk supplies and to retail-packed cement on the Third Schedule retail-price basis.",
+      "standard_uom": "KG",
+      "expected_sales_tax_rate": 18.0,
+      "sro_citation": "Sales Tax Act, 1990, ss. 3(1), 3(2)(a) and Third Schedule, serial 33 (retail-packed cement) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=29 | https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=144 | Pakistan Customs Tariff FY 2026-27 https://download1.fbr.gov.pk/Docs/20268251181330180Tariff-2026-27.pdf#page=44",
+      "keywords": ["grey Portland cement", "ordinary Portland cement", "OPC cement", "cement bag", "bulk Portland cement", "construction cement"]
+    },
+    {
+      "hs_code": "0401.2000",
+      "description": "Milk of over 1% and up to 6% fat by weight, neither concentrated nor sweetened. This exemption profile covers unbranded milk supplied by a non-corporate dairy farm or other eligible supplier.",
+      "standard_uom": "KG",
+      "expected_sales_tax_rate": 0.0,
+      "sro_citation": "Sales Tax Act, 1990, s. 13 and Sixth Schedule, Table 2, serial 56 (qualifying local milk) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=191 | Pakistan Customs Tariff FY 2026-27 https://download1.fbr.gov.pk/Docs/20268251181330180Tariff-2026-27.pdf#page=15",
+      "keywords": ["raw milk", "fresh milk", "loose milk", "unbranded milk", "bulk milk", "dairy milk"]
+    },
+    {
+      "hs_code": "2201.1010",
+      "description": "Locally produced mineral or bottled water under the ordinary Third Schedule retail-price treatment. Listed imports and their subsequent supplies can attract 25% under SRO 297(I)/2023.",
+      "standard_uom": "Litre",
+      "expected_sales_tax_rate": 18.0,
+      "sro_citation": "Sales Tax Act, 1990, s. 3(2)(a) and Third Schedule, serial 37 https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=29 | https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=144 | SRO 297(I)/2023, Table I, serial 1 https://download1.fbr.gov.pk/SROs/2023382232741774SRO-297-OF-2023.pdf#page=1 | Pakistan Customs Tariff FY 2026-27 https://download1.fbr.gov.pk/Docs/20268251181330180Tariff-2026-27.pdf#page=39",
+      "keywords": ["mineral water", "bottled mineral water", "natural mineral water", "water bottle", "water litre"]
+    },
+    {
+      "hs_code": "2716.0000",
+      "description": "Metered electrical energy for ordinary taxable commercial or industrial supply. The base sales tax rate excludes any separate tariff, further tax or retailer levy.",
+      "standard_uom": "KWH",
+      "expected_sales_tax_rate": 18.0,
+      "sro_citation": "Sales Tax Act, 1990, s. 3(1) (standard taxable supply) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=28 | FBR/PRAL DI API v1.12, electricity UOM validation 0096 https://download1.fbr.gov.pk/Docs/20257301172130815TechnicalDocumentationforDIAPIV1.12.pdf#page=40 | Pakistan Customs Tariff FY 2026-27 https://download1.fbr.gov.pk/Docs/20268251181330180Tariff-2026-27.pdf#page=50",
+      "keywords": ["electricity supply", "metered electricity", "commercial electricity bill", "industrial power", "electricity units", "kilowatt hour"]
+    },
+    {
+      "hs_code": "4819.1000",
+      "description": "Corrugated paper or paperboard cartons, boxes and cases for ordinary taxable packaging supplies",
+      "standard_uom": "Numbers, pieces, units",
+      "expected_sales_tax_rate": 18.0,
+      "sro_citation": "Sales Tax Act, 1990, s. 3(1) (standard taxable supply) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=28 | Pakistan Customs Tariff FY 2026-27 https://download1.fbr.gov.pk/Docs/20268251181330180Tariff-2026-27.pdf#page=129",
+      "keywords": ["corrugated carton", "shipping carton", "corrugated box", "cardboard packaging", "master carton"]
+    },
+    {
+      "hs_code": "3923.2100",
+      "description": "Sacks and bags of polymers of ethylene used for packing goods",
+      "standard_uom": "KG",
+      "expected_sales_tax_rate": 18.0,
+      "sro_citation": "Sales Tax Act, 1990, s. 3(1) (standard taxable supply) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=28 | Pakistan Customs Tariff FY 2026-27 https://download1.fbr.gov.pk/Docs/20268251181330180Tariff-2026-27.pdf#page=105",
+      "keywords": ["polyethylene bag", "PE packaging bag", "LDPE bag", "polythene sack", "plastic packing bag"]
+    },
+    {
+      "hs_code": "8471.5000",
+      "description": "Automatic data-processing units other than those of subheadings 8471.41 and 8471.49, including eligible standalone server processing units",
+      "standard_uom": "Numbers, pieces, units",
+      "expected_sales_tax_rate": 18.0,
+      "sro_citation": "Sales Tax Act, 1990, s. 3(1) (standard taxable supply) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=28 | Pakistan Customs Tariff FY 2026-27 https://download1.fbr.gov.pk/Docs/20268251181330180Tariff-2026-27.pdf#page=234",
+      "keywords": ["server processing unit", "rack server", "data processing unit", "ADP processing unit", "server chassis with processor"]
+    },
+    {
+      "hs_code": "8471.6010",
+      "description": "Computer keyboards supplied as complete peripherals in ordinary taxable B2B transactions",
+      "standard_uom": "Numbers, pieces, units",
+      "expected_sales_tax_rate": 18.0,
+      "sro_citation": "Sales Tax Act, 1990, s. 3(1) (standard taxable supply) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=28 | Pakistan Customs Tariff FY 2026-27 https://download1.fbr.gov.pk/Docs/20268251181330180Tariff-2026-27.pdf#page=234",
+      "keywords": ["computer keyboard", "USB keyboard", "wired keyboard", "external PC keyboard", "IT peripherals"]
     }
   ],
   "compliance_rules": [
@@ -123,7 +251,7 @@
     {
       "rule_id": "FBR_DI_72_HOUR_WINDOW",
       "title": "72-hour invoice modification and cancellation window",
-      "description": "The standard taxpayer window for modifying or cancelling a digital invoice is 72 hours from generation. After that, a taxpayer may apply through IRIS for Commissioner Inland Revenue approval for a genuine duplicate or clerical error. The approval conditions cover supporting evidence, any buyer input tax claim or reversal, return filing timing or justification, and protection of tax revenue.",
+      "description": "The standard taxpayer window to modify or cancel a digital invoice is 72 hours from invoice generation. For a genuine duplicate or bona fide clerical or data-entry error, a taxpayer may apply online through IRIS for approval by the Commissioner Inland Revenue after the window. Provide supporting evidence. If the registered buyer claimed input tax, document the buyer's acknowledged adjustment or reversal. Apply before filing the monthly return or provide justification if filing is affected. Approval also requires protection of revenue and accurate reporting of supplies.",
       "citation": "FBR letter C.No. 1(190)ST-L&P/2026/135219-R, 2 December 2026 https://download1.fbr.gov.pk/Docs/202612213124858559DeletionofDuplicateInvoices.pdf#page=1",
       "severity": "WARNING"
     },
@@ -138,8 +266,50 @@
       "rule_id": "FBR_DI_V112_REQUIRED_FIELDS",
       "title": "Mandatory FBR Digital Invoicing API v1.12 fields",
       "description": "The FBR request header requires invoiceType, invoiceDate (YYYY-MM-DD), sellerNTNCNIC, sellerBusinessName, sellerProvince, sellerAddress, buyerBusinessName, buyerProvince, buyerAddress, buyerRegistrationType and items. Supply buyerNTNCNIC for registered buyers, invoiceRefNo for debit notes and scenarioId in the sandbox. Each item requires hsCode, productDescription, rate, uoM, quantity, totalValues, valueSalesExcludingST, fixedNotifiedValueOrRetailPrice, salesTaxApplicable, salesTaxWithheldAtSource and saleType. Supply SRO schedule and item details where the sale scenario requires them. Map local unit abbreviations to the FBR HS/UOM reference values before submission.",
-      "citation": "FBR/PRAL, DI API Technical Specification v1.12, §§4.1, 4.2 and 5.9 https://download1.fbr.gov.pk/Docs/20257301172130815TechnicalDocumentationforDIAPIV1.12.pdf#page=10",
+      "citation": "FBR/PRAL DI API Technical Specification v1.12, §§4.1, 4.2 and 5.9 https://download1.fbr.gov.pk/Docs/20257301172130815TechnicalDocumentationforDIAPIV1.12.pdf#page=10 | §7 sales error catalogue https://download1.fbr.gov.pk/Docs/20257301172130815TechnicalDocumentationforDIAPIV1.12.pdf#page=36",
       "severity": "CRITICAL"
+    },
+    {
+      "rule_id": "FBR_DI_V112_HS_CODE",
+      "title": "HS code presence and sale-type matching (0019, 0044, 0052)",
+      "description": "PRAL errors 0019 and 0044 flag a missing HS code. Error 0052 means the HS code and selected sale type do not match. Verify the tariff line against the product and use the applicable transaction type. A code outside the local TaxLens catalogue can still be a valid PRAL tariff line.",
+      "citation": "FBR/PRAL DI API v1.12, §5.3 item codes and §7 errors 0019, 0044 and 0052 https://download1.fbr.gov.pk/Docs/20257301172130815TechnicalDocumentationforDIAPIV1.12.pdf#page=25 | https://download1.fbr.gov.pk/Docs/20257301172130815TechnicalDocumentationforDIAPIV1.12.pdf#page=36 | https://download1.fbr.gov.pk/Docs/20257301172130815TechnicalDocumentationforDIAPIV1.12.pdf#page=38",
+      "severity": "CRITICAL"
+    },
+    {
+      "rule_id": "FBR_DI_V112_UOM",
+      "title": "HS unit of measure checks (0096, 0097, 0099)",
+      "description": "PRAL error 0099 flags a unit of measure that is invalid for the HS code. Error 0096 requires KWH for the selected code. Error 0097 requires KG where that unit is prescribed. Resolve the filing unit against HS_UOM for the applicable annexure. Section 5.9 uses Square Meter for 5904.9000. PCS is the existing TaxLens shorthand for pieces. Use the returned PRAL label for filing, such as Numbers, pieces, units where supported.",
+      "citation": "FBR/PRAL DI API v1.12, §§5.6 and 5.9 and §7 errors 0096, 0097 and 0099 https://download1.fbr.gov.pk/Docs/20257301172130815TechnicalDocumentationforDIAPIV1.12.pdf#page=31 | https://download1.fbr.gov.pk/Docs/20257301172130815TechnicalDocumentationforDIAPIV1.12.pdf#page=40 | FBR Customs General Order 5/2022, Annex I (customs quantity units) https://download1.fbr.gov.pk/Docs/202212281512434793CGO-5-of-2022.pdf",
+      "severity": "CRITICAL"
+    },
+    {
+      "rule_id": "FBR_DI_V112_RATE",
+      "title": "Required sale-type tax rate (0046)",
+      "description": "PRAL error 0046 flags an empty rate and directs the filer to the rate for the selected sale type. Use the rate description returned by SaleTypeToRate for the invoice date, transaction type and origin province. The filing API takes a rate string such as 18%. The TaxLens catalogue stores percentage points for the described transaction.",
+      "citation": "FBR/PRAL DI API v1.12, §5.8 and §7 error 0046 https://download1.fbr.gov.pk/Docs/20257301172130815TechnicalDocumentationforDIAPIV1.12.pdf#page=30 | https://download1.fbr.gov.pk/Docs/20257301172130815TechnicalDocumentationforDIAPIV1.12.pdf#page=38",
+      "severity": "CRITICAL"
+    },
+    {
+      "rule_id": "FBR_DI_V112_DECIMAL",
+      "title": "Quantity and other line decimal values (0300)",
+      "description": "PRAL error 0300 flags an invalid decimal value on the identified line. Quantity is one possible field. Check the field named in the gateway response, which may also be a total, discount or tax amount. Submit quantity and monetary amounts as JSON numbers under the field definitions.",
+      "citation": "FBR/PRAL DI API v1.12, §§4.1–4.2 item fields and §7 error 0300 https://download1.fbr.gov.pk/Docs/20257301172130815TechnicalDocumentationforDIAPIV1.12.pdf#page=11 | https://download1.fbr.gov.pk/Docs/20257301172130815TechnicalDocumentationforDIAPIV1.12.pdf#page=40",
+      "severity": "CRITICAL"
+    },
+    {
+      "rule_id": "FBR_SALES_TAX_SCHEDULES",
+      "title": "Fifth Schedule zero-rating, Sixth Schedule exemptions and Eighth Schedule rates",
+      "description": "Section 4 zero-rates eligible exports and specified supplies under the Fifth Schedule, such as eligible manufacturing inputs supplied to Export Processing Zones. Section 13 and the Sixth Schedule cover exemptions. Section 3 and the Eighth Schedule provide specified rates and conditions. Check the supply, product, effective date and eligibility conditions before applying any treatment. The Customs Act Fifth Schedule contains separate customs duty concessions. For Third Schedule goods, also verify the statutory retail-price tax base.",
+      "citation": "Sales Tax Act, 1990, ss. 3, 4 and 13 and Third, Fifth, Sixth and Eighth Schedules https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=29 | Fifth Schedule https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=149 | FBR Customs Tariff and Customs Act Fifth Schedule https://fbr.gov.pk/categ/laws/144",
+      "severity": "CRITICAL"
+    },
+    {
+      "rule_id": "FBR_DI_IT_SERVICES",
+      "title": "IT goods and service invoices",
+      "description": "Classify physical IT goods under their applicable PCT headings. For software development, hosting, consultancy and other services, confirm the service classification, place of supply and applicable federal or provincial services tax rules. PRAL lists SN019 for services and SN018 for services subject to FED in sales tax mode in the sandbox. Choose the production sale type and rate through the relevant reference APIs.",
+      "citation": "FBR/PRAL DI API v1.12, §9 scenarios SN018 and SN019 https://download1.fbr.gov.pk/Docs/20257301172130815TechnicalDocumentationforDIAPIV1.12.pdf#page=46 | FBR sales tax scope and ICT services ordinance https://www.fbr.gov.pk/sales-tax/51148/101149 | Islamabad Capital Territory (Tax on Services) Ordinance, Schedule, serial 11 https://download1.fbr.gov.pk/Docs/2025711172945966ICTOUpdatedupto30.06.2025.pdf#page=8",
+      "severity": "WARNING"
     }
   ]
 }
