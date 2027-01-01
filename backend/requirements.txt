@@ -1,0 +1,9 @@
+fastapi>=0.115
+uvicorn>=0.30
+python-multipart>=0.0.26
+pydantic>=2.7,<3
+numpy>=1.26
+google-genai>=1.21
+python-dotenv>=1.0
+openpyxl>=3.1
+# The intake agent can also use optional xlrd for legacy .xls workbooks.

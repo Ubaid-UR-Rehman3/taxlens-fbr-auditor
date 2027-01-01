@@ -1,0 +1,145 @@
+{
+  "hs_codes": [
+    {
+      "hs_code": "8504.4090",
+      "description": "Other static converters, including complete solar PV inverters under this code",
+      "standard_uom": "PCS",
+      "expected_sales_tax_rate": 18.0,
+      "sro_citation": "Sales Tax Act, 1990, s. 3(1) (standard taxable supply) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=28",
+      "keywords": ["solar inverter", "PV inverter", "hybrid inverter", "on-grid inverter", "off-grid inverter", "MPPT inverter"]
+    },
+    {
+      "hs_code": "8471.3010",
+      "description": "Locally manufactured laptop and notebook computers qualifying for the local supply exemption",
+      "standard_uom": "PCS",
+      "expected_sales_tax_rate": 0.0,
+      "sro_citation": "Sales Tax Act, 1990, s. 13 and Sixth Schedule, Table 2, serial 50 (local supply exemption) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=190",
+      "keywords": ["laptop", "notebook computer", "portable computer", "locally manufactured laptop"]
+    },
+    {
+      "hs_code": "8536.2010",
+      "description": "Automatic circuit breakers rated above 10 A under this tariff line, for circuits up to 1,000 V",
+      "standard_uom": "PCS",
+      "expected_sales_tax_rate": 18.0,
+      "sro_citation": "Sales Tax Act, 1990, s. 3(1) (standard taxable supply) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=28",
+      "keywords": ["circuit breaker", "MCB", "MCCB", "32A breaker", "low voltage switchgear"]
+    },
+    {
+      "hs_code": "8536.5099",
+      "description": "Other non-vehicle electrical switches for circuits up to 1,000 V under this tariff line",
+      "standard_uom": "PCS",
+      "expected_sales_tax_rate": 18.0,
+      "sro_citation": "Sales Tax Act, 1990, s. 3(1) (standard taxable supply) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=28",
+      "keywords": ["electrical switch", "wall switch", "toggle switch", "rocker switch", "push button switch"]
+    },
+    {
+      "hs_code": "5208.1200",
+      "description": "Unbleached plain-weave fabric with at least 85% cotton by weight, over 100 and up to 200 g/m²",
+      "standard_uom": "KG",
+      "expected_sales_tax_rate": 18.0,
+      "sro_citation": "Sales Tax Act, 1990, s. 3(1) (standard taxable supply) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=28",
+      "keywords": ["greige cotton", "grey cloth", "unbleached cotton fabric", "plain weave", "loomstate fabric"]
+    },
+    {
+      "hs_code": "5209.4200",
+      "description": "Denim with at least 85% cotton by weight, weighing more than 200 g/m²",
+      "standard_uom": "KG",
+      "expected_sales_tax_rate": 18.0,
+      "sro_citation": "Sales Tax Act, 1990, s. 3(1) (standard taxable supply) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=28",
+      "keywords": ["denim fabric", "indigo denim", "cotton denim", "jeans fabric", "denim rolls"]
+    },
+    {
+      "hs_code": "8301.1000",
+      "description": "Base-metal padlocks",
+      "standard_uom": "PCS",
+      "expected_sales_tax_rate": 18.0,
+      "sro_citation": "Sales Tax Act, 1990, s. 3(1) (standard taxable supply) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=28",
+      "keywords": ["padlock", "brass padlock", "keyed padlock", "combination padlock", "tala"]
+    },
+    {
+      "hs_code": "3004.9092",
+      "description": "Paracetamol in measured doses or retail packs, registered as a drug. The rate applies at the manufacturer or importer stage and is final for the supply chain, with no input tax adjustment.",
+      "standard_uom": "KG",
+      "expected_sales_tax_rate": 1.0,
+      "sro_citation": "Sales Tax Act, 1990, Eighth Schedule, Table 1, serial 81 (registered drugs) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=210",
+      "keywords": ["paracetamol tablets", "acetaminophen", "paracetamol syrup", "registered medicine", "analgesic"]
+    },
+    {
+      "hs_code": "4802.5600",
+      "description": "Uncoated office paper in sheets up to 435 mm by 297 mm, weighing 40 to 150 g/m²",
+      "standard_uom": "KG",
+      "expected_sales_tax_rate": 18.0,
+      "sro_citation": "Sales Tax Act, 1990, s. 3(1) (standard taxable supply) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=28",
+      "keywords": ["A4 paper", "copier paper", "photocopy paper", "80 gsm paper", "printer paper ream"]
+    },
+    {
+      "hs_code": "2836.2000",
+      "description": "Disodium carbonate (soda ash)",
+      "standard_uom": "KG",
+      "expected_sales_tax_rate": 18.0,
+      "sro_citation": "Sales Tax Act, 1990, s. 3(1) (standard taxable supply) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=28",
+      "keywords": ["soda ash", "sodium carbonate", "light soda ash", "dense soda ash", "Na2CO3"]
+    },
+    {
+      "hs_code": "2815.1100",
+      "description": "Solid sodium hydroxide (caustic soda)",
+      "standard_uom": "KG",
+      "expected_sales_tax_rate": 18.0,
+      "sro_citation": "Sales Tax Act, 1990, s. 3(1) (standard taxable supply) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=28",
+      "keywords": ["caustic soda flakes", "caustic soda pearls", "solid lye", "sodium hydroxide", "NaOH"]
+    },
+    {
+      "hs_code": "1006.3010",
+      "description": "Semi-milled or wholly milled basmati rice, including polished basmati",
+      "standard_uom": "KG",
+      "expected_sales_tax_rate": 0.0,
+      "sro_citation": "Sales Tax Act, 1990, s. 13 and Sixth Schedule, Table 1, serial 19 (rice exemption) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=154",
+      "keywords": ["basmati rice", "super basmati", "1121 basmati", "milled rice", "chawal"]
+    },
+    {
+      "hs_code": "1101.0010",
+      "description": "Wheat flour",
+      "standard_uom": "KG",
+      "expected_sales_tax_rate": 0.0,
+      "sro_citation": "Sales Tax Act, 1990, s. 13 and Sixth Schedule, Table 1, serial 19 (wheat flour exemption) https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=154",
+      "keywords": ["wheat flour", "atta", "maida", "chakki atta", "whole wheat flour"]
+    }
+  ],
+  "compliance_rules": [
+    {
+      "rule_id": "FBR_NTN_FORMAT",
+      "title": "Seven-digit NTN",
+      "description": "Use exactly seven digits for a company or association of persons (AOP) NTN. Store it as text to preserve leading zeros. The seller tax identifier is required. The buyer tax identifier is optional for an unregistered buyer under DI API v1.12.",
+      "citation": "FBR, Register for Income Tax https://fbr.gov.pk/categ/register-income-tax/51147/30846/71148 | FBR/PRAL, DI API Technical Specification v1.12, §4.1 https://download1.fbr.gov.pk/Docs/20257301172130815TechnicalDocumentationforDIAPIV1.12.pdf#page=7",
+      "severity": "CRITICAL"
+    },
+    {
+      "rule_id": "FBR_CNIC_FORMAT",
+      "title": "Thirteen-digit CNIC",
+      "description": "An individual's CNIC contains 13 digits and is displayed as XXXXX-XXXXXXX-X. When using it as the tax identifier in an FBR DI API payload, transmit it as a string of 13 digits without hyphens.",
+      "citation": "Government of Punjab, Dastak registration https://dastak.punjab.gov.pk/citizen/showSignupForm | FBR, Taxpayer Registration https://fbr.gov.pk/categ/register-income-tax/51147/30846/71148 | FBR/PRAL, DI API Technical Specification v1.12, §4.1 https://download1.fbr.gov.pk/Docs/20257301172130815TechnicalDocumentationforDIAPIV1.12.pdf#page=7",
+      "severity": "CRITICAL"
+    },
+    {
+      "rule_id": "FBR_DI_72_HOUR_WINDOW",
+      "title": "72-hour invoice modification and cancellation window",
+      "description": "The standard taxpayer window for modifying or cancelling a digital invoice is 72 hours from generation. After that, a taxpayer may apply through IRIS for Commissioner Inland Revenue approval for a genuine duplicate or clerical error. The approval conditions cover supporting evidence, any buyer input tax claim or reversal, return filing timing or justification, and protection of tax revenue.",
+      "citation": "FBR letter C.No. 1(190)ST-L&P/2026/135219-R, 2 December 2026 https://download1.fbr.gov.pk/Docs/202612213124858559DeletionofDuplicateInvoices.pdf#page=1",
+      "severity": "WARNING"
+    },
+    {
+      "rule_id": "FBR_STANDARD_SALES_TAX_RATE",
+      "title": "18% standard sales tax rate",
+      "description": "Section 3(1) sets an 18% standard rate for taxable supplies by registered persons and for imports, subject to the Act. Confirm the applicable treatment using the invoice date, product, sale type, transaction and any exemption, reduced rate, zero rating or notification. The HS entries give the base sales tax rate as a percentage for the described scenario. A 0.0 entry backed by the Sixth Schedule represents an exemption. Check any further tax separately.",
+      "citation": "Sales Tax Act, 1990, ss. 3(1), 3(1A), 4 and 13 and Sixth and Eighth Schedules https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf#page=28",
+      "severity": "CRITICAL"
+    },
+    {
+      "rule_id": "FBR_DI_V112_REQUIRED_FIELDS",
+      "title": "Mandatory FBR Digital Invoicing API v1.12 fields",
+      "description": "The FBR request header requires invoiceType, invoiceDate (YYYY-MM-DD), sellerNTNCNIC, sellerBusinessName, sellerProvince, sellerAddress, buyerBusinessName, buyerProvince, buyerAddress, buyerRegistrationType and items. Supply buyerNTNCNIC for registered buyers, invoiceRefNo for debit notes and scenarioId in the sandbox. Each item requires hsCode, productDescription, rate, uoM, quantity, totalValues, valueSalesExcludingST, fixedNotifiedValueOrRetailPrice, salesTaxApplicable, salesTaxWithheldAtSource and saleType. Supply SRO schedule and item details where the sale scenario requires them. Map local unit abbreviations to the FBR HS/UOM reference values before submission.",
+      "citation": "FBR/PRAL, DI API Technical Specification v1.12, §§4.1, 4.2 and 5.9 https://download1.fbr.gov.pk/Docs/20257301172130815TechnicalDocumentationforDIAPIV1.12.pdf#page=10",
+      "severity": "CRITICAL"
+    }
+  ]
+}
