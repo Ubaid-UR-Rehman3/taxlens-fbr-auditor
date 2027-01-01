@@ -62,7 +62,7 @@ class PipelineStage(_ContractModel):
 
     stage_name: str
     status: Literal["completed", "skipped", "failed"]
-    duration_ms: int
+    duration_ms: float = Field(ge=0)
 
 
 class AuditKPIs(_ContractModel):

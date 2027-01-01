@@ -1,14 +1,27 @@
-import { ScanText, BookOpenCheck, Calculator, FileJson, Check } from "lucide-react";
-const STEPS = [["Intake (Gemini)", ScanText], ["FBR RAG (SRO/HS)", BookOpenCheck], ["Python Auditor (Zero AI)", Calculator], ["Structured Output", FileJson]];
-export default function PipelineTracker({ active, stages }) {
+import { BookOpenCheck, Calculator, Check, CircleAlert, FileJson, LoaderCircle, Minus, ScanLine } from "lucide-react";
+import { STAGE_NAMES } from "../data/mockAuditData";
+
+const icons = [ScanLine, BookOpenCheck, Calculator, FileJson];
+const stageState = { completed: "Complete", skipped: "Skipped", failed: "Failed", running: "Running…" };
+const timing = new Intl.NumberFormat("en", { maximumFractionDigits: 2 });
+
+export default function PipelineTracker({ active, stages = [], demo, stopped, busy }) {
   return (
-    <ol className="card grid gap-3 p-4 md:grid-cols-4">
-      {STEPS.map(([label, Icon], i) => {
-        const done = Boolean(stages) || i < active;
+    <ol className="pipeline-grid" aria-label="Audit stages">
+      {STAGE_NAMES.map((label, index) => {
+        const stage = stages.find((entry) => entry.stage_name === label) ?? (stages[index]?.stage_name ? undefined : stages[index]);
+        const status = stage ? stage.status ?? "completed" : active === label ? "running" : "waiting";
+        const Icon = { completed: Check, skipped: Minus, failed: CircleAlert, running: LoaderCircle }[status] ?? icons[index];
+        const elapsed = stage?.duration_ms;
+        const time = Number.isFinite(elapsed) ? (elapsed < 1 ? "< 1 ms" : timing.format(elapsed) + " ms") : "";
+        const state = stageState[status] ?? (stopped ? "Not run" : busy ? "Queued" : "Waiting");
         return (
-          <li key={label} className="flex items-center gap-3">
-            <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${done ? "bg-green-100 text-green-700" : i === active ? "animate-pulse bg-cyan-100 text-cyan-700" : "bg-slate-100 text-slate-400"}`}>{done ? <Check size={18} /> : <Icon size={18} />}</span>
-            <div className="text-sm"><b>{i + 1}. {label}</b><p className="text-slate-500">{stages?.[i]?.duration_ms != null ? `${stages[i].duration_ms} ms` : done ? "Done" : i === active ? "Running" : "Waiting"}</p></div>
+          <li key={label} className={"pipeline-step step-" + status} aria-current={status === "running" ? "step" : undefined}>
+            <span className="pipeline-icon"><Icon size={18} strokeWidth={1.9} /></span>
+            <span className="pipeline-meta"><strong>{label}</strong>
+              <small>{time && status === "completed" ? <span title={demo ? "Illustrative timing" : elapsed + " ms from the API"}>{time}</span> : state}</small>
+            </span>
+            {status === "failed" && <span className="pipeline-state" title={time || undefined}>Stopped</span>}
           </li>
         );
       })}

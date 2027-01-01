@@ -16,6 +16,11 @@ from threading import Lock
 from time import perf_counter_ns
 from typing import TYPE_CHECKING, Literal, TypedDict, cast
 
+if __package__:
+    from .gemini_diagnostics import log_failure
+else:
+    from gemini_diagnostics import log_failure
+
 if TYPE_CHECKING:
     from numpy import float64
     from numpy.typing import NDArray
@@ -192,7 +197,7 @@ def _rank(
             return ranked[:top_k], "semantic_embedding"
         except Exception as error:
             # SDK, transport, and invalid response failures all use local retrieval.
-            _LOGGER.debug("Gemini embedding retrieval unavailable (%s)", type(error).__name__)
+            log_failure(_LOGGER, "embedding retrieval", error, api_key)
 
     return _keyword_rank(index, query, candidate_count, top_k), "keyword_fallback"
 

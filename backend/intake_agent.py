@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
 import re
 from collections.abc import Iterable, Iterator
@@ -18,8 +19,10 @@ from typing import TYPE_CHECKING, Literal, TypedDict
 from pydantic import TypeAdapter, ValidationError
 
 if __package__:
+    from .gemini_diagnostics import log_failure
     from .schemas import InvoiceItem, InvoicePayload
 else:
+    from gemini_diagnostics import log_failure
     from schemas import InvoiceItem, InvoicePayload
 
 if TYPE_CHECKING:
@@ -42,7 +45,8 @@ _FILE_SIGNATURES = {
     ".xlsx": (b"PK\x03\x04", b"PK\x05\x06"),
     ".xls": (b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1", b"\x09\x00", b"\x09\x02", b"\x09\x04", b"\x09\x08"),
 }
-_GEMINI_MODEL = "gemini-3.8-flash"
+_GEMINI_MODEL = "gemini-3.1-flash-lite"
+_LOGGER = logging.getLogger(__name__)
 # Leave room for base64 and JSON framing under the inline request limit.
 _MAX_INLINE_BYTES = 14 * 1024 * 1024
 _EXTRACTION_INSTRUCTIONS = (
@@ -329,13 +333,16 @@ def _extract_invoice(data: bytes, mime_type: str) -> InvoicePayload:
                     system_instruction=_EXTRACTION_INSTRUCTIONS,
                     response_mime_type="application/json",
                     response_json_schema=response_schema,
+                    thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel.LOW),
                 ),
             )
             output = response.text
     except errors.APIError as error:
+        log_failure(_LOGGER, "invoice extraction", error, api_key)
         message = f"Gemini invoice extraction failed (HTTP {error.code}). Check API access or retry."
         raise RuntimeError(message) from None
     except Exception as error:
+        log_failure(_LOGGER, "invoice extraction", error, api_key)
         raise RuntimeError(f"Gemini invoice extraction failed ({type(error).__name__}). Retry the upload.") from None
 
     if not output:

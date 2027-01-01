@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
+import logging
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
-from time import perf_counter_ns
+from time import perf_counter
+from typing import Literal
 
 if __package__:
     from . import intake_agent, python_auditor, rag_agent
@@ -15,11 +19,19 @@ else:
     from schemas import ComplianceAuditResponse, PipelineStage
 
 
-class InvalidInvoiceError(ValueError):
+class PipelineFailure(Exception):
+    """An audit stopped, with timings for each stage it reached."""
+
+    def __init__(self, message: str, stages: list[PipelineStage]) -> None:
+        super().__init__(message)
+        self.stages = stages
+
+
+class InvalidInvoiceError(PipelineFailure, ValueError):
     """The intake agent could not parse or validate the submitted invoice."""
 
 
-class IntakeUnavailableError(RuntimeError):
+class IntakeUnavailableError(PipelineFailure, RuntimeError):
     """The intake agent could not use its extraction service."""
 
 
@@ -29,54 +41,64 @@ class UnknownSampleError(LookupError):
 
 _PKT = timezone(timedelta(hours=5), "PKT")
 _SAMPLE_IDS = ("clean", "multi-error", "expired-72h")
+_LOGGER = logging.getLogger(__name__)
+
+
+@contextmanager
+def _measure_stage(
+    stages: list[PipelineStage], name: str, status: Literal["completed", "skipped"] = "completed"
+) -> Iterator[None]:
+    started = perf_counter()
+    try:
+        yield
+    except Exception as error:
+        stages.append(PipelineStage(stage_name=name, status="failed", duration_ms=round((perf_counter() - started) * 1000, 2)))
+        if name == "Intake" and isinstance(error, ValueError):
+            raise InvalidInvoiceError(str(error), stages) from error
+        if name == "Intake" and isinstance(error, RuntimeError):
+            raise IntakeUnavailableError(str(error), stages) from error
+        _LOGGER.error("Audit stopped at %s (%s)", name, type(error).__name__)
+        raise PipelineFailure(f"{name} did not complete ({type(error).__name__}). Please retry.", stages) from error
+    else:
+        stages.append(PipelineStage(stage_name=name, status=status, duration_ms=round((perf_counter() - started) * 1000, 2)))
 
 
 def run_audit(
     data: bytes | dict[str, object], filename: str | None = None, *, sample_id: str | None = None
 ) -> ComplianceAuditResponse:
     """Run intake, lookup, audit, and response assembly for a single invoice."""
-    try:
+    stages: list[PipelineStage] = []
+    with _measure_stage(stages, "Intake"):
         intake = intake_agent.intake_invoice(data, filename)
-    except ValueError as error:
-        raise InvalidInvoiceError(str(error)) from error
-    except RuntimeError as error:
-        raise IntakeUnavailableError(str(error)) from error
+        invoice = intake["invoice"]
 
-    invoice = intake["invoice"]
-    stages = [PipelineStage(stage_name="Intake", status="completed", duration_ms=intake["duration_ms"])]
+    with _measure_stage(stages, "FBR RAG", "completed" if invoice.items else "skipped"):
+        lookups = [rag_agent.retrieve_hs_rule(item.hs_code, item.description) for item in invoice.items]
 
-    lookups = [rag_agent.retrieve_hs_rule(item.hs_code, item.description) for item in invoice.items]
-    stages.append(PipelineStage(
-        stage_name="FBR RAG",
-        status="completed" if lookups else "skipped",
-        duration_ms=sum(lookup["duration_ms"] for lookup in lookups),
-    ))
+    with _measure_stage(stages, "Python Auditor"):
+        audit = python_auditor.audit_invoice(invoice)
 
-    audit = python_auditor.audit_invoice(invoice)
-    stages.append(PipelineStage(stage_name="Python Auditor", status="completed", duration_ms=audit["duration_ms"]))
-
-    started = perf_counter_ns()
-    # RAG suggestions only populate HS findings. The auditor decides repairs and status.
-    suggestions: dict[str, str] = {}
-    for position, lookup in enumerate(lookups):
-        rule = lookup["rule"]
-        if lookup["match_type"] == "semantic_embedding" and rule is not None:
-            suggestions[f"items[{position}].hs_code"] = rule["hs_code"]
-    findings = [
-        finding.model_copy(update={"expected_value": suggestions[finding.field]})
-        if finding.status != "PASS" and finding.field in suggestions else finding
-        for finding in audit["findings"]
-    ]
-    stages.append(PipelineStage(stage_name="Structured Output", status="completed", duration_ms=0))
-    response = ComplianceAuditResponse(
-        sample_id=sample_id,
-        overall_status=audit["overall_status"],
-        kpis=audit["kpis"],
-        pipeline_stages=stages,
-        findings=findings,
-        corrected_fbr_json=audit["corrected_invoice"],
-    )
-    response.pipeline_stages[-1].duration_ms = (perf_counter_ns() - started) // 1_000_000
+    with _measure_stage(stages, "Structured Output"):
+        # RAG suggestions only populate HS findings. The auditor decides repairs and status.
+        suggestions: dict[str, str] = {}
+        for position, lookup in enumerate(lookups):
+            rule = lookup["rule"]
+            if lookup["match_type"] == "semantic_embedding" and rule is not None:
+                suggestions[f"items[{position}].hs_code"] = rule["hs_code"]
+        findings = [
+            finding.model_copy(update={"expected_value": suggestions[finding.field]})
+            if finding.status != "PASS" and finding.field in suggestions else finding
+            for finding in audit["findings"]
+        ]
+        response = ComplianceAuditResponse(
+            sample_id=sample_id,
+            overall_status=audit["overall_status"],
+            kpis=audit["kpis"],
+            pipeline_stages=stages,
+            findings=findings,
+            corrected_fbr_json=audit["corrected_invoice"],
+        )
+    response.pipeline_stages.append(stages[-1])
     return response
 
 

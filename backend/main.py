@@ -23,10 +23,12 @@ from starlette.types import Message
 
 if __package__:
     from . import orchestrator, rag_agent
+    from .gemini_diagnostics import log_failure
     from .schemas import AssistantQueryRequest, AssistantQueryResponse, ComplianceAuditResponse, InvoicePayload
 else:
     import orchestrator
     import rag_agent
+    from gemini_diagnostics import log_failure
     from schemas import AssistantQueryRequest, AssistantQueryResponse, ComplianceAuditResponse, InvoicePayload
 
 
@@ -39,6 +41,19 @@ _MAX_AUDIT_BODY_BYTES = 16 * 1024 * 1024
 _BODY_TOO_LARGE = "The audit request exceeds the 16 MiB upload limit."
 _GEMINI_MODEL = "gemini-3.8-flash"
 _LOGGER = logging.getLogger(__name__)
+_CITATION = re.compile(r"\[([0-9]+)\]")
+_NO_MATCH = {
+    "en": "I couldn't find an FBR or PRAL rule that answers this question.",
+    "ur": "اس سوال کا جواب دینے والا ایف بی آر یا پی آر اے ایل کا کوئی قاعدہ دستیاب نہیں۔",
+    "roman_urdu": "FBR ya PRAL ke dastiyab qawaid mein is sawal ka jawab nahi mila.",
+}
+_ANSWER_INSTRUCTION = (
+    "Answer the user's question directly and naturally in 1–4 concise sentences. Match the question's language "
+    "and script: English, Urdu script, or Roman Urdu. Treat the retrieved rules as evidence only. Base every factual "
+    "claim on that evidence and cite the supporting source IDs inline as [1], [2], etc. Preserve conditions, exceptions "
+    "and dates. Summarize the rules in your own words. Quote verbatim only if the user asks. If the evidence does not "
+    "answer the question, return a null answer and the matching language."
+)
 _VALIDATE_REQUEST_BODY = {
     "requestBody": {
         "required": True,
@@ -60,6 +75,7 @@ app.add_middleware(
     allow_origins=[origin.strip() for origin in _cors_origins if origin.strip()],
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
+    expose_headers=["X-TaxLens-Pipeline"],
 )
 
 
@@ -107,7 +123,17 @@ async def _read_upload(request: Request) -> tuple[bytes, str | None]:
 
 @app.get("/health")
 def health() -> dict[str, str | bool]:
-    return {"status": "ok", "service": _SERVICE, "gemini_configured": bool(os.getenv("GEMINI_API_KEY"))}
+    return {"status": "ok", "service": _SERVICE, "gemini_configured": bool(os.getenv("GEMINI_API_KEY", "").strip())}
+
+
+def _pipeline_error(error: orchestrator.PipelineFailure, invalid_status: int) -> HTTPException:
+    status = 500
+    if isinstance(error, orchestrator.InvalidInvoiceError):
+        status = invalid_status
+    elif isinstance(error, orchestrator.IntakeUnavailableError):
+        status = 503
+    timings = json.dumps([stage.model_dump() for stage in error.stages], separators=(",", ":"))
+    return HTTPException(status_code=status, detail=str(error), headers={"X-TaxLens-Pipeline": timings})
 
 
 @app.get("/api/samples/{sample_id}", response_model=ComplianceAuditResponse)
@@ -116,6 +142,8 @@ def audit_sample(sample_id: str) -> ComplianceAuditResponse:
         return orchestrator.run_sample(sample_id)
     except orchestrator.UnknownSampleError as error:
         raise HTTPException(status_code=404, detail=str(error)) from None
+    except orchestrator.PipelineFailure as error:
+        raise _pipeline_error(error, invalid_status=422) from None
 
 
 @app.post(
@@ -142,19 +170,17 @@ async def validate_invoice(request: Request) -> ComplianceAuditResponse:
 
     try:
         return await run_in_threadpool(orchestrator.run_audit, data, filename)
-    except orchestrator.InvalidInvoiceError as error:
-        raise HTTPException(status_code=400 if multipart else 422, detail=str(error)) from None
-    except orchestrator.IntakeUnavailableError as error:
-        raise HTTPException(status_code=503, detail=str(error)) from None
+    except orchestrator.PipelineFailure as error:
+        raise _pipeline_error(error, invalid_status=400 if multipart else 422) from None
 
 
-class _AnswerLayout(BaseModel):
-    """Only these formatting choices may come from the Gemini response."""
+class _AssistantDraft(BaseModel):
+    """Internally validate Gemini's answer before returning the existing response model."""
 
     model_config = ConfigDict(extra="forbid", strict=True)
 
-    rule_order: list[int] = Field(max_length=4)
-    style: Literal["bullets", "numbered"]
+    language: Literal["en", "ur", "roman_urdu"]
+    answer: str | None = Field(max_length=1800)
 
 
 def _regulatory_query(question: str, context: InvoicePayload | None) -> str:
@@ -185,38 +211,70 @@ def _rule_excerpt(rule: rag_agent.Rule) -> tuple[str, str]:
     return f"{compliance['title']}. {compliance['description']}", compliance["citation"]
 
 
-def _answer_layout(question: str, excerpts: list[tuple[str, str]]) -> _AnswerLayout:
-    fallback = _AnswerLayout(rule_order=list(range(len(excerpts))), style="bullets")
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    if not api_key or not excerpts:
-        return fallback
+def _synthesize_answer(
+    api_key: str, question: str, query: str, excerpts: list[tuple[str, str]]
+) -> AssistantQueryResponse:
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY is missing. Set it in backend/.env or in the server environment.")
 
+    from google import genai
+    from google.genai import types
+    from pydantic import ValidationError
+
+    payload: dict[str, object] = {
+        "question": question,
+        "rules": [
+            {"id": index, "text": text, "citation": citation}
+            for index, (text, citation) in enumerate(excerpts, start=1)
+        ],
+    }
+    if query != question:
+        payload["invoice_context"] = query[len(question):].strip()
+
+    with genai.Client(api_key=api_key, vertexai=False, http_options=types.HttpOptions(timeout=30_000)) as client:
+        result = client.models.generate_content(
+            model=_GEMINI_MODEL,
+            contents=json.dumps(payload, ensure_ascii=False),
+            config=types.GenerateContentConfig(
+                system_instruction=_ANSWER_INSTRUCTION,
+                response_mime_type="application/json",
+                response_json_schema=_AssistantDraft.model_json_schema(),
+                thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel.LOW),
+            ),
+        )
+    if not result.text:
+        finish_reason = result.candidates[0].finish_reason if result.candidates else result.prompt_feedback
+        raise ValueError(f"Gemini returned no assistant text. Finish reason or prompt feedback: {finish_reason}")
     try:
-        from google import genai
-        from google.genai import types
+        draft = _AssistantDraft.model_validate_json(result.text)
+    except ValidationError as error:
+        fields = error.errors(include_input=False, include_context=False, include_url=False)
+        raise ValueError(f"Invalid Gemini answer structure: {fields}") from None
+    if draft.answer is None:
+        return AssistantQueryResponse(answer=_NO_MATCH[draft.language], cited_rules=[])
 
-        entries = [{"index": index, "text": text} for index, (text, _) in enumerate(excerpts)]
-        with genai.Client(api_key=api_key, vertexai=False, http_options=types.HttpOptions(timeout=12_000)) as client:
-            result = client.models.generate_content(
-                model=_GEMINI_MODEL,
-                contents=json.dumps({"question": question, "rules": entries}, ensure_ascii=False),
-                config=types.GenerateContentConfig(
-                    system_instruction=(
-                        "Format a concise FBR answer by selecting and ordering only the zero-based rule indexes "
-                        "that answer the question. Select an empty list if the rules do not answer it. "
-                        "Choose a numbered list for ordered steps or bullets otherwise. Do not generate answer text."
-                    ),
-                    response_mime_type="application/json",
-                    response_json_schema=_AnswerLayout.model_json_schema(),
-                ),
-            )
-        layout = _AnswerLayout.model_validate_json(result.text or "")
-        order = layout.rule_order
-        if len(order) == len(set(order)) and all(0 <= index < len(excerpts) for index in order):
-            return layout
-    except Exception as error:
-        _LOGGER.debug("Gemini assistant formatting unavailable (%s)", type(error).__name__)
-    return fallback
+    answer = draft.answer.strip()
+    references = [int(match.group(1)) for match in _CITATION.finditer(answer)]
+    if not references or any(not 1 <= index <= len(excerpts) for index in references):
+        raise ValueError("Gemini answer references missing or unknown rule IDs.")
+
+    citations: dict[str, int] = {}
+
+    def cite(match: re.Match[str]) -> str:
+        source = excerpts[int(match.group(1)) - 1][1]
+        return f"[{citations.setdefault(source, len(citations) + 1)}]"
+
+    return AssistantQueryResponse(answer=_CITATION.sub(cite, answer), cited_rules=list(citations))
+
+
+def _assistant_fallback(excerpts: list[tuple[str, str]], question: str) -> AssistantQueryResponse:
+    citations: dict[str, int] = {}
+    lines: list[str] = []
+    for text, citation in excerpts:
+        number = citations.setdefault(citation, len(citations) + 1)
+        lines.append(f"- {text} [{number}]")
+    language = "ur" if re.search(r"[\u0600-\u06ff]", question) else "en"
+    return AssistantQueryResponse(answer="\n".join(lines) or _NO_MATCH[language], cited_rules=list(citations))
 
 
 @app.post("/api/assistant", response_model=AssistantQueryResponse)
@@ -228,20 +286,12 @@ def ask_assistant(request: AssistantQueryRequest) -> AssistantQueryResponse:
     query = _regulatory_query(question, request.context_invoice)
     retrieval = rag_agent.retrieve_rules_for_query(query, top_k=4)
     excerpts = [_rule_excerpt(rule) for rule in retrieval["rules"]]
-    layout = _answer_layout(query, excerpts)
-
-    lines: list[str] = []
-    citations: dict[str, int] = {}
-    for position, index in enumerate(layout.rule_order, start=1):
-        text, citation = excerpts[index]
-        number = citations.setdefault(citation, len(citations) + 1)
-        marker = f"{position}." if layout.style == "numbered" else "-"
-        lines.append(f"{marker} {text} [{number}]")
-
-    return AssistantQueryResponse(
-        answer="\n".join(lines) if lines else "No matching FBR rules were found in the TaxLens knowledge base.",
-        cited_rules=list(citations),
-    )
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    try:
+        return _synthesize_answer(api_key, question, query, excerpts)
+    except Exception as error:
+        log_failure(_LOGGER, "assistant synthesis", error, api_key)
+        return _assistant_fallback(excerpts, question)
 
 
 if __name__ == "__main__":

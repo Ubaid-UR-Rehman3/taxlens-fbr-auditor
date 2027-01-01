@@ -1,14 +1,39 @@
 function save(name, text, type) {
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([text], { type }));
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  const anchor = document.createElement("a");
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  anchor.href = url;
+  anchor.download = name;
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-export const saveJson = (r, ntn) => save("corrected-fbr.json", JSON.stringify({ ...r.corrected_fbr_json, ...(ntn && { buyerNtnCnic: ntn }) }, null, 2), "application/json");
-export function saveCsv(r) {
-  const cell = (v) => { let t = String(v ?? ""); if (/^[=+\-@]/.test(t)) t = "'" + t; return `"${t.replace(/"/g, '""')}"`; };
-  const rows = [["Field", "Submitted", "Expected", "Status", "Citation"], ...(r.findings ?? []).map((f) => [f.field, f.submitted_value, f.expected_value, f.status, f.citation])];
-  if (r.demo) rows.push(["DEMO DATA, not a real audit"]);
-  save("audit-report.csv", "\ufeff" + rows.map((x) => x.map(cell).join(",")).join("\r\n"), "text/csv");
+
+function reportName(result) {
+  const invoice = result.corrected_fbr_json;
+  const name = String(invoice?.invoice_number ?? invoice?.invoiceNumber ?? "taxlens-audit")
+    .replace(/[^a-z0-9_.-]/gi, "-").slice(0, 80);
+  return result.demo && !/^demo-/i.test(name) ? "demo-" + name : name;
+}
+
+export function saveJson(result) {
+  if (result.corrected_fbr_json) {
+    save(reportName(result) + "-corrected.json", JSON.stringify(result.corrected_fbr_json, null, 2), "application/json");
+  }
+}
+
+export function saveCsv(result) {
+  const cell = (value) => {
+    let text = String(value ?? "");
+    if (/^[\t\r\n]|^\s*[=+\-@]/.test(text)) text = "'" + text;
+    return '"' + text.replace(/"/g, '""') + '"';
+  };
+  const rows = [
+    ["Field", "Submitted", "Expected", "Status", "Citation", "Reason (English)", "Reason (Urdu)", "Source"],
+    ...(result.findings ?? []).map((finding) => [
+      finding.field, finding.submitted_value, finding.expected_value, finding.status, finding.rule_citation ?? finding.citation,
+      finding.short_reason_en, finding.short_reason_ur, result.demo ? "Offline sample" : "API",
+    ]),
+  ];
+  save(reportName(result) + "-audit.csv", "\ufeff" + rows.map((row) => row.map(cell).join(",")).join("\r\n"), "text/csv");
 }
