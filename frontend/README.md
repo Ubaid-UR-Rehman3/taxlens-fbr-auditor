@@ -1,5 +1,5 @@
-# TaxLens front end
+# TaxLens frontend
 
-`npm install`, then `npm run dev`.
+The React and Vite frontend uses the TaxLens FastAPI backend and the shared rule catalogue in `../data/fbr_rules.json`.
 
-Set `VITE_API_URL` to use your backend: `POST /audit` (multipart `file`) returns overall_status, kpis, pipeline_stages, findings, corrected_fbr_json (see src/data/mockAuditData.js for field names); `POST /rules/ask` `{question}` returns `{rules:[{citation,value}]}`. Enable CORS.
+See the root README for [local development](../README.md#local-development), the [API reference](../README.md#api-reference), and [Vercel deployment](../README.md#production-deployment).
