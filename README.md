@@ -11,6 +11,11 @@
   <img src="https://img.shields.io/badge/Gemini%20API-4285F4?style=flat" alt="Gemini API">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2EA44F?style=flat" alt="License: MIT"></a>
 </p>
+<p align="center">
+  <a href="https://taxlens-fbr-auditor-rose.vercel.app">Live App</a> &middot;
+  <a href="https://taxlens-backend-production.up.railway.app/health">Backend Health</a> &middot;
+  <a href="https://taxlens-backend-production.up.railway.app/docs">API Docs</a>
+</p>
 
 ## Overview & Problem Statement
 
@@ -139,7 +144,7 @@ uvicorn backend.main:app --host 0.0.0.0 --port <PORT>
 - Set `GEMINI_API_KEY` as a backend environment secret.
 - Set `CORS_ORIGINS` to the deployed frontend's HTTPS origin.
 
-Verify the live backend at `<backend-url>/health`.
+Verify the live backend at its [health endpoint](https://taxlens-backend-production.up.railway.app/health).
 
 ### Frontend on Vercel
 
@@ -151,7 +156,7 @@ Verify the live backend at `<backend-url>/health`.
 | Build Command | `npm run build` |
 | Output Directory | `dist` |
 
-Enable **Include source files outside of the Root Directory in the Build Step** so Vite can access `data/fbr_rules.json`. Before building, set `VITE_API_URL` to the backend's public HTTPS base URL, such as `https://<your-backend-host>`. [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite), [Vercel monorepo settings](https://vercel.com/docs/monorepos/monorepo-faq)
+Enable **Include source files outside of the Root Directory in the Build Step** so Vite can access `data/fbr_rules.json`. Before building, set `VITE_API_URL` to `https://taxlens-backend-production.up.railway.app`. [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite), [Vercel monorepo settings](https://vercel.com/docs/monorepos/monorepo-faq)
 
 ## License
 
